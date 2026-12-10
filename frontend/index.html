@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AfterSignal Cardano — succession escrow + vesting (preprod)</title>
+<style>body{font-family:system-ui;max-width:760px;margin:2rem auto;padding:0 1rem;background:#0b1020;color:#e8ecf8}input,button{padding:.5rem;margin:.25rem 0;width:100%}button{background:#0033ad;color:#fff;border:0;border-radius:8px;cursor:pointer}.card{background:#141b33;padding:1rem;border-radius:12px;margin:1rem 0}small{opacity:.75}</style></head>
+<body><h1>AfterSignal Cardano</h1>
+<p>Succession escrow with linear vesting. Owner heartbeats; if the deadline
+passes, the beneficiary claims the vested share. <b>Preprod only, unaudited.</b></p>
+<div class="card"><h2>Wallet (CIP-30)</h2><div id="wallets">Detecting…</div></div>
+<div class="card"><h2>Vesting simulator</h2>
+<label>Amount (ADA)<input id="amt" type="number" value="1000"></label>
+<label>Vest start<input id="vs" type="datetime-local"></label>
+<label>Vest end<input id="ve" type="datetime-local"></label>
+<label>Heartbeat deadline<input id="hd" type="datetime-local"></label>
+<button id="sim">Simulate claimable now</button><pre id="out"></pre></div>
+<div class="card"><h2>Preprod lookup (your provider key)</h2>
+<label>Blockfrost preprod key<input id="key" type="password" placeholder="preprod… (never stored)"></label>
+<label>Script / wallet address<input id="addr" placeholder="addr_test1…"></label>
+<button id="lookup">Fetch UTxOs</button><pre id="utxos"></pre>
+<small>Key is used only in this page session, sent only to blockfrost.io.</small></div>
+<script type="module">
+const vested=(total,s,e,t)=>t<=s?0:t>=e?total:total*(t-s)/(e-s);
+const wallets=Object.keys(window.cardano||{});
+document.getElementById('wallets').textContent=wallets.length?('Found: '+wallets.join(', ')):'No CIP-30 wallet detected (install Lace/Eternl, preprod network).';
+document.getElementById('sim').onclick=()=>{
+ const amt=+document.getElementById('amt').value;
+ const vs=Date.parse(document.getElementById('vs').value),ve=Date.parse(document.getElementById('ve').value),hd=Date.parse(document.getElementById('hd').value),now=Date.now();
+ document.getElementById('out').textContent=(!vs||!ve||!hd)?'Set all dates.':
+  now<=hd?`Owner window open until ${new Date(hd).toISOString()} — beneficiary cannot claim.`:
+  `Claimable now: ${vested(amt,vs,ve,now).toFixed(6)} ADA of ${amt} (linear vesting).`;};
+document.getElementById('lookup').onclick=async()=>{
+ const k=document.getElementById('key').value.trim(),a=document.getElementById('addr').value.trim();
+ const el=document.getElementById('utxos');
+ if(!k||!a){el.textContent='Key + address required.';return;}
+ try{const r=await fetch(`https://cardano-preprod.blockfrost.io/api/v0/addresses/${a}/utxos`,{headers:{project_id:k}});
+ el.textContent=JSON.stringify(await r.json(),null,2).slice(0,4000);}catch(e){el.textContent='Error: '+e.message;}};
+</script></body></html>
