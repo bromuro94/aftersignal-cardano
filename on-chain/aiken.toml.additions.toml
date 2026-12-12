@@ -1,0 +1,5 @@
+# Merge into generated on-chain/aiken.toml (keep generated compiler/stdlib pins)
+[[dependencies]]
+name = "input-output-hk/contracts-library-aiken"
+version = "v0.2.0"
+source = "github"
