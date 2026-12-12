@@ -1,0 +1,8 @@
+{
+  "_comment": "Merge into generated off-chain/package.json; pin exact versions from npm at integration time",
+  "dependencies": {
+    "@contracts-library/meshjs": "next",
+    "@meshsdk/core": "latest",
+    "@meshsdk/core-cst": "latest"
+  }
+}
