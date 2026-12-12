@@ -1,0 +1,63 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> >>
+endobj
+4 0 obj
+<< /Length 2736 >>
+stream
+BT /F1 20 Tf 56 780 Td (AfterSignal Cardano) Tj ET
+BT /F1 13 Tf 56 753 Td (Succession escrow + linear vesting for ADA holders) Tj ET
+BT /F1 10 Tf 56 733 Td (Team AfterSignal - Ivan Ghisleni \(solo, Italy\) - Cardano DevX Hackathon, Dec 2026) Tj ET
+BT /F1 14 Tf 56 699 Td (Problem) Tj ET
+BT /F1 11 Tf 56 678 Td (ADA and native-asset holders have no native succession. Seed phrases die with) Tj ET
+BT /F1 11 Tf 56 660 Td (their owners, exchanges freeze estates, and team/DAO vesting today is usually) Tj ET
+BT /F1 11 Tf 56 642 Td (an all-or-nothing cliff unlock that invites panic selling.) Tj ET
+BT /F1 14 Tf 56 607 Td (Product) Tj ET
+BT /F1 11 Tf 56 586 Td (One-UTxO succession escrow with linear vesting. The owner locks ADA naming a) Tj ET
+BT /F1 11 Tf 56 568 Td (beneficiary and a heartbeat deadline, and periodically heartbeats to prove) Tj ET
+BT /F1 11 Tf 56 550 Td (liveness. If the deadline passes, the beneficiary can claim only the linearly) Tj ET
+BT /F1 11 Tf 56 532 Td (vested share; partial claims leave a continuing script output. No keeper) Tj ET
+BT /F1 11 Tf 56 514 Td (network, no oracle, no admin key: Cardano validity intervals do the timing.) Tj ET
+BT /F1 14 Tf 56 479 Td (Market) Tj ET
+BT /F1 11 Tf 56 458 Td (Cardano holders planning inheritance, DAOs and treasuries, token teams that) Tj ET
+BT /F1 11 Tf 56 440 Td (need gradual vesting, and family offices moving estates on-chain.) Tj ET
+BT /F1 14 Tf 56 405 Td (Revenue) Tj ET
+BT /F1 11 Tf 56 384 Td (0.3-0.5% capped lock fee; pro heartbeat reminders and guardian subscription;) Tj ET
+BT /F1 11 Tf 56 366 Td (B2B vesting-as-a-service for token launches. Main costs: security audit and) Tj ET
+BT /F1 11 Tf 56 348 Td (frontend hosting.) Tj ET
+BT /F1 14 Tf 56 313 Td (Moat and roadmap) Tj ET
+BT /F1 11 Tf 56 292 Td (Composition with the ContractsLibrary linear-vesting model, native-asset) Tj ET
+BT /F1 11 Tf 56 274 Td (support, guardian multisig via smart-wallet contracts, CIP-68 vault NFTs,) Tj ET
+BT /F1 11 Tf 56 256 Td (and a mainnet launch only after an independent audit.) Tj ET
+BT /F1 14 Tf 56 221 Td (Ask) Tj ET
+BT /F1 11 Tf 56 200 Td (A hackathon prize and the Cardano Foundation ship-to-mainnet support to fund) Tj ET
+BT /F1 11 Tf 56 182 Td (the scaffold integration, preprod deployment and audit path.) Tj ET
+BT /F1 14 Tf 56 147 Td (Honest stage) Tj ET
+BT /F1 11 Tf 56 126 Td (Hackathon prototype: new Aiken validator, off-chain vesting logic, frontend,) Tj ET
+BT /F1 11 Tf 56 108 Td (spec and tests written during the event. Unaudited, preprod-targeted, no) Tj ET
+BT /F1 11 Tf 56 90 Td (users yet, and no live deployment claimed. Built with substantial AI) Tj ET
+BT /F1 11 Tf 56 72 Td (assistance \(Muse\), directed and submitted by Ivan Ghisleni.) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+xref
+0 6
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000241 00000 n 
+0000003029 00000 n 
+trailer
+<< /Size 6 /Root 1 0 R >>
+startxref
+3099
+%%EOF

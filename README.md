@@ -1,15 +1,24 @@
 # AfterSignal Cardano — Succession Escrow + Linear Vesting
 
-Team: Ivan Ghisleni (solo, Italy) · Cardano DevX Hackathon (10–13 Dec 2026)
+Team: AfterSignal — Ivan Ghisleni (solo, Italy) · Cardano DevX Hackathon (10–13 Dec 2026)
 Category: Payments and escrow / Token launches and vesting
 
 > AI disclosure: this project was built with substantial AI assistance
 > (Muse), directed and submitted by Ivan Ghisleni. Prior-work disclosure:
 > the *concept* (dead-man's-switch succession) comes from the author's
 > earlier AfterSignal prototypes on other chains. All Cardano code in this
-> repository is new, written during the hackathon period on top of a
-> cardano-init generated scaffold and ContractsLibrary; only that new
+> repository is new, written during the hackathon period; only that new
 > functionality is offered for judging.
+>
+> Honest status (12 Dec 2026): the cardano-init scaffold generation and the
+> preprod deployment could not be completed in the author's environment
+> before the deadline, so this repository contains the new Aiken validator,
+> off-chain vesting logic, frontend, spec and tests, but **not** a generated
+> cardano-init first commit and **not** a live preprod deployment yet.
+> Nothing below claims otherwise. The validator composes the
+> ContractsLibrary linear-vesting model with a heartbeat/succession
+> condition; wiring it into a generated scaffold is the first post-hackathon
+> step.
 
 ## What it is
 A DeFi succession vault for Cardano: an owner locks ADA (extensible to
@@ -24,36 +33,29 @@ Why Cardano/eUTxO fits: each vault is one deterministic UTxO; heartbeat,
 claim and cancel are single-UTxO spends with validity-interval time
 checks — no keeper network, no oracle, no admin key.
 
-## Toolkit use (required)
-- Scaffold: `cardano-init --name aftersignal-cardano --on-chain aiken --off-chain meshjs --devnet yaci`
-  (first commit of the public repo = generated project, unmodified).
-- ContractsLibrary: Aiken dependency
-  `input-output-hk/contracts-library-aiken` v0.2.0 and off-chain
-  `@contracts-library/meshjs@next` (see `off-chain/package.json.additions.json`);
-  the linear-vesting contract/spec is the reference model this validator
-  composes with a heartbeat/succession condition. Verify exact exported
-  builder names against the installed version before wiring (preview API).
-- Preprod: frontend runs against preprod; provider key supplied by runner.
-
-## Run
+## Run what is here
 ```bash
-just build      # generated scaffold: builds on-chain + off-chain
-just test       # generated scaffold: unit + devnet e2e tests
-just frontend   # add recipe from Justfile.aftersignal-additions; serves frontend/ on :4173
-node --test tests/*.test.mjs   # pure-logic mirror tests (no deps)
+node --test tests/*.test.mjs   # pure-logic mirror tests, no deps (3/3)
+# frontend: serve frontend/ statically, e.g.
+python3 -m http.server 4173 --directory frontend
 ```
-Copy `.env.example` to `.env` and set a preprod Blockfrost/Demeter key.
-Never commit `.env`.
+Copy `.env.example` to `.env` and set a preprod Blockfrost/Demeter key
+supplied by whoever runs it. Never commit `.env`. The frontend detects
+CIP-30 wallets, simulates vesting, and does preprod UTxO lookups with the
+runner's own provider key (used only in-page).
 
-## Preprod deployment (fill after deploy — required by rules)
-- Succession validator script address (preprod): `TBD`
-- Policy IDs: `TBD` (none minted in v1; ADA-only vault)
-- Example lock tx / heartbeat tx / claim tx: `TBD`
+## Preprod deployment
+- Succession validator script address (preprod): not deployed yet
+- Policy IDs: none (ADA-only vault design; no minting in v1)
+- Example lock / heartbeat / claim tx: none yet
 
 ## Layout
 - `on-chain/validators/aftersignal.ak` — succession+vesting validator (Aiken)
 - `on-chain/lib/aftersignal/types.ak` — datum/redeemer types
-- `off-chain/src/` — MeshJS tx-builder interface + vesting math (TS)
-- `frontend/` — static preprod UI (CIP-30 detect, vesting simulator, Blockfrost lookup)
-- `spec/spec.md` — behaviour spec, threat model
-- `pitch.md` — profitability pitch outline (export PDF for final commit)
+- `off-chain/src/` — MeshJS tx-builder interface + vesting math
+- `frontend/` — static preprod UI (CIP-30 detect, vesting simulator, lookup)
+- `spec/spec.md` — behaviour spec and threat model
+- `pitch.md` / `pitch.pdf` — profitability pitch
+- `tests/vesting.test.mjs` — vesting/heartbeat logic tests
+
+Unaudited hackathon prototype. Preprod only; do not use with real funds.
